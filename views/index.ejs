@@ -1,0 +1,78 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  <title>Student List</title>
+</head>
+<body>
+  <h1>Students</h1>
+  <a href="/students/new">Add New Student</a>
+  <ul>
+    <% students.forEach(student => { %>
+      <li>
+        <%= student.name %> - <%= student.age %> - <%= student.email %>
+        <a href="/students/<%= student._id %>/edit">Edit</a>
+        <form action="/students/<%= student._id %>?_method=DELETE" method="POST" style="display:inline;">
+          <button type="submit">Delete</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student List</title>
+  <style>
+    table {
+      width: 70%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    a, button {
+      margin: 0 4px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Students</h1>
+  <a href="/students/new">➕ Add New Student</a>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Email</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% students.forEach((student, index) => { %>
+        <tr>
+          <td><%= index + 1 %></td>
+          <td><%= student.name %></td>
+          <td><%= student.age %></td>
+          <td><%= student.email %></td>
+          <td>
+            <a href="/students/<%= student._id %>/edit">✏ Edit</a>
+            <form action="/students/<%= student._id %>?_method=DELETE" method="POST" style="display:inline;">
+              <button type="submit">🗑 Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</body>
+</html>
